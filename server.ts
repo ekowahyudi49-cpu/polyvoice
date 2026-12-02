@@ -26,7 +26,7 @@ import {
   verifyAdminPassword,
   verifySecret,
   writeAuthStore,
-} from './server/auth.ts';
+} from './server/auth.js';
 
 dotenv.config();
 
