@@ -340,11 +340,11 @@ export async function sendUniqueCodeEmail(toEmail: string, code: string): Promis
     await transporter.sendMail({
       from: smtp.from,
       to: toEmail,
-      subject: `Kode Unik Masuk SuaraGlobal: ${code}`,
-      text: `Halo,\n\nBerikut adalah kode unik verifikasi Anda untuk masuk ke aplikasi SuaraGlobal:\n\nKODE UNIK: ${code}\n\nKode ini berlaku selama 10 menit. Jangan bagikan kode ini kepada siapa pun.\n`,
+      subject: `Kode Unik Masuk OKSTUDIOVOICE: ${code}`,
+      text: `Halo,\n\nBerikut adalah kode unik verifikasi Anda untuk masuk ke aplikasi OKSTUDIOVOICE:\n\nKODE UNIK: ${code}\n\nKode ini berlaku selama 10 menit. Jangan bagikan kode ini kepada siapa pun.\n`,
       html: `
         <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;">
-          <h2 style="color:#4338ca;margin-top:0;">Verifikasi Masuk SuaraGlobal</h2>
+          <h2 style="color:#4338ca;margin-top:0;">Verifikasi Masuk OKSTUDIOVOICE</h2>
           <p style="color:#334155;font-size:14px;line-height:1.6;">
             Gunakan kode unik berikut untuk membuka akses aplikasi dengan email <strong>${toEmail.replace(/</g, '&lt;')}</strong>:
           </p>

@@ -1018,8 +1018,8 @@ app.post('/api/admin/smtp-test', requireAdmin, async (req, res) => {
     await transporter.sendMail({
       from: smtp.from,
       to: testEmail,
-      subject: 'Tes Pengiriman Email - SuaraGlobal',
-      text: 'Pengaturan SMTP email SuaraGlobal berfungsi dengan baik! Kode unik verifikasi siap dikirim ke pengguna.',
+      subject: 'Tes Pengiriman Email - OKSTUDIOVOICE',
+      text: 'Pengaturan SMTP email OKSTUDIOVOICE berfungsi dengan baik! Kode unik verifikasi siap dikirim ke pengguna.',
     });
     return res.json({ success: true, message: `Email tes berhasil dikirim ke ${testEmail}.` });
   } catch (err: any) {

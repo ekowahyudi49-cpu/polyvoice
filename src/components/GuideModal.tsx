@@ -22,7 +22,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose }) => {
                 Panduan & Fitur Aplikasi
               </h3>
               <p className="text-xs text-slate-500">
-                Cara menggunakan SuaraGlobal dengan mudah untuk semua usia
+                Cara menggunakan OKSTUDIOVOICE dengan mudah untuk semua usia
               </p>
             </div>
           </div>

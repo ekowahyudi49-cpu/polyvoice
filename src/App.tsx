@@ -46,7 +46,7 @@ export default function App() {
 
   // Input & Translation State for Studio
   const [inputText, setInputText] = useState<string>(
-    'Halo teman-teman! Selamat datang di SuaraGlobal. Ayo kita belajar dan mendengarkan suara ceria dari seluruh bahasa di dunia!'
+    'Halo teman-teman! Selamat datang di OKSTUDIOVOICE. Ayo kita belajar dan mendengarkan suara ceria dari seluruh bahasa di dunia!'
   );
   const [translationResult, setTranslationResult] = useState<{
     translatedText: string;
@@ -697,7 +697,7 @@ export default function App() {
       <footer className="mt-auto border-t border-slate-200/80 bg-white/70 py-6 text-center text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>
-            © {new Date().getFullYear()} SuaraGlobal. Terjemahan Otomatis & Suara Bahasa Seluruh Dunia.
+            © {new Date().getFullYear()} OKSTUDIOVOICE. Terjemahan Otomatis & Suara Bahasa Seluruh Dunia.
           </p>
           <div className="flex items-center gap-3 text-slate-600 font-medium">
             <span>Deteksi Otomatis</span>

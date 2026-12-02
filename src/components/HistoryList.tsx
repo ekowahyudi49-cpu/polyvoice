@@ -30,7 +30,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
     e.stopPropagation();
     try {
       const blob = createWavBlobFromBase64(item.wavBase64);
-      downloadBlob(blob, `suaraglobal_${item.voicePreset.id}_${item.id}.wav`);
+      downloadBlob(blob, `okstudiovoice_${item.voicePreset.id}_${item.id}.wav`);
     } catch (err) {
       console.error(err);
     }
@@ -40,7 +40,7 @@ export const HistoryList: React.FC<HistoryListProps> = ({
     e.stopPropagation();
     try {
       const mp3Blob = createMp3BlobFromVoice(item.wavBase64, item.mp3Base64);
-      downloadBlob(mp3Blob, `suaraglobal_${item.voicePreset.id}_${item.id}.mp3`);
+      downloadBlob(mp3Blob, `okstudiovoice_${item.voicePreset.id}_${item.id}.mp3`);
     } catch (err) {
       console.error(err);
     }

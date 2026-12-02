@@ -379,11 +379,11 @@ export const TranscriptToolPage: React.FC<TranscriptToolPageProps> = ({
 
     const htmlDoc = `<!DOCTYPE html>
 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-<head><meta charset='utf-8'><title>Hasil Transkrip SuaraGlobal</title>
+<head><meta charset='utf-8'><title>Hasil Transkrip OKSTUDIOVOICE</title>
 <style>body{font-family:Arial,sans-serif;line-height:1.6;padding:24px;color:#1e293b;}h1{color:#4338ca;font-size:20px;margin-bottom:4px;}.meta{color:#64748b;font-size:12px;margin-bottom:20px;border-bottom:1px solid #e2e8f0;padding-bottom:10px;}</style>
 </head>
 <body>
-<h1>Hasil Transkrip Audio - SuaraGlobal</h1>
+<h1>Hasil Transkrip Audio - OKSTUDIOVOICE</h1>
 <div class="meta">Sumber: ${audioFileName || 'Rekaman Audio'} | Tanggal: ${new Date().toLocaleString('id-ID')}</div>
 <div>${escaped}</div>
 </body></html>`;
