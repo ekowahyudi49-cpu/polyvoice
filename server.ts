@@ -1,5 +1,4 @@
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -18,6 +17,8 @@ import {
   needsAdminSetup,
   normalizeEmail,
   readAuthStore,
+  loadAuthStore,
+  flushAuthStore,
   requireAdmin,
   requireAuth,
   sendUniqueCodeEmail,
@@ -36,6 +37,17 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '50mb' }));
+
+// Persistent auth store (Upstash/Vercel KV): load before each API request, flush before the response ends.
+app.use('/api', async (_req, res, next) => {
+  await loadAuthStore();
+  const originalEnd = res.end.bind(res) as (...args: any[]) => any;
+  (res as any).end = (...args: any[]) => {
+    flushAuthStore().finally(() => originalEnd(...args));
+    return res;
+  };
+  next();
+});
 
 // Initialize Google GenAI with required headers
 const ai = new GoogleGenAI({
@@ -1060,6 +1072,7 @@ async function startServer() {
       res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -1072,4 +1085,8 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+export default app;
