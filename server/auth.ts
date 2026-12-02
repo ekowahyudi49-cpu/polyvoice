@@ -66,39 +66,88 @@ function ensureStoreFile() {
   }
 }
 
+const REMOTE_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REMOTE_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const REMOTE_KEY = 'polyvoice:auth-store';
+const USE_REMOTE = Boolean(REMOTE_URL && REMOTE_TOKEN);
+
+let cache: AuthStoreData | null = null;
+let dirty = false;
+
+function normalizeStore(parsed: any): AuthStoreData {
+  return {
+    users: Array.isArray(parsed?.users) ? parsed.users : [],
+    pendingOtps: Array.isArray(parsed?.pendingOtps) ? parsed.pendingOtps : [],
+    settings: {
+      accessPasswordEnabled: Boolean(parsed?.settings?.accessPasswordEnabled),
+      adminPasswordHash: parsed?.settings?.adminPasswordHash,
+      accessPasswordHash: parsed?.settings?.accessPasswordHash,
+      smtpHost: parsed?.settings?.smtpHost,
+      smtpPort: parsed?.settings?.smtpPort,
+      smtpSecure: parsed?.settings?.smtpSecure,
+      smtpUser: parsed?.settings?.smtpUser,
+      smtpPassEncrypted: parsed?.settings?.smtpPassEncrypted,
+      smtpFrom: parsed?.settings?.smtpFrom,
+    },
+  };
+}
+
+/** Load the store from Upstash/Vercel KV (when configured) into memory. Call once per request. */
+export async function loadAuthStore(): Promise<void> {
+  if (!USE_REMOTE) return;
+  try {
+    const r = await fetch(`${REMOTE_URL}/get/${REMOTE_KEY}`, {
+      headers: { Authorization: `Bearer ${REMOTE_TOKEN}` },
+    });
+    const body: any = await r.json();
+    cache = normalizeStore(body?.result ? JSON.parse(body.result) : null);
+  } catch (err) {
+    console.error('loadAuthStore failed', err);
+    cache = normalizeStore(null);
+  }
+  dirty = false;
+}
+
+/** Persist the in-memory store to Upstash/Vercel KV if it changed. */
+export async function flushAuthStore(): Promise<void> {
+  if (!USE_REMOTE || !dirty || !cache) return;
+  dirty = false;
+  try {
+    await fetch(`${REMOTE_URL}/set/${REMOTE_KEY}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${REMOTE_TOKEN}` },
+      body: JSON.stringify(cache),
+    });
+  } catch (err) {
+    console.error('flushAuthStore failed', err);
+  }
+}
+
 export function readAuthStore(): AuthStoreData {
+  if (USE_REMOTE) {
+    return normalizeStore(cache ? JSON.parse(JSON.stringify(cache)) : null);
+  }
   ensureStoreFile();
   try {
-    const raw = fs.readFileSync(STORE_PATH, 'utf8');
-    const parsed = JSON.parse(raw);
-    return {
-      users: Array.isArray(parsed.users) ? parsed.users : [],
-      pendingOtps: Array.isArray(parsed.pendingOtps) ? parsed.pendingOtps : [],
-      settings: {
-        accessPasswordEnabled: Boolean(parsed?.settings?.accessPasswordEnabled),
-        adminPasswordHash: parsed?.settings?.adminPasswordHash,
-        accessPasswordHash: parsed?.settings?.accessPasswordHash,
-        smtpHost: parsed?.settings?.smtpHost,
-        smtpPort: parsed?.settings?.smtpPort,
-        smtpSecure: parsed?.settings?.smtpSecure,
-        smtpUser: parsed?.settings?.smtpUser,
-        smtpPassEncrypted: parsed?.settings?.smtpPassEncrypted,
-        smtpFrom: parsed?.settings?.smtpFrom,
-      },
-    };
+    return normalizeStore(JSON.parse(fs.readFileSync(STORE_PATH, 'utf8')));
   } catch {
     return { ...DEFAULT_STORE, settings: { ...DEFAULT_STORE.settings } };
   }
 }
 
 export function writeAuthStore(data: AuthStoreData) {
-  ensureStoreFile();
   const now = Date.now();
   // Prune expired OTPs on write
   const pruned: AuthStoreData = {
     ...data,
     pendingOtps: data.pendingOtps.filter((o) => o.expiresAt > now),
   };
+  if (USE_REMOTE) {
+    cache = pruned;
+    dirty = true;
+    return;
+  }
+  ensureStoreFile();
   fs.writeFileSync(STORE_PATH, JSON.stringify(pruned, null, 2), 'utf8');
 }
 
