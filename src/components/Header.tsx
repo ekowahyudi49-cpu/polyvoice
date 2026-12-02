@@ -35,7 +35,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold tracking-tight text-slate-900 font-sans">
-                  OKSTUDIO<span className="text-indigo-600">VOICE</span>
+                  Suara<span className="text-indigo-600">Global</span>
                 </h1>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                   <Globe2 className="w-2.5 h-2.5" />

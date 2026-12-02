@@ -402,7 +402,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <div>
               <h1 className="text-base sm:text-lg font-extrabold tracking-tight">
-                Dashboard Admin — OKSTUDIOVOICE
+                Dashboard Admin — SuaraGlobal
               </h1>
               <p className="text-[11px] text-slate-400">
                 Kelola akses email pengguna, password akses, dan pengiriman kode unik
@@ -663,7 +663,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           type="text"
                           value={smtpFrom}
                           onChange={(e) => setSmtpFrom(e.target.value)}
-                          placeholder="OKSTUDIOVOICE <no-reply@domain.com>"
+                          placeholder="SuaraGlobal <no-reply@domain.com>"
                           className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                         />
                       </div>

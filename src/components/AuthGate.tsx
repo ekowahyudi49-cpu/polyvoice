@@ -277,7 +277,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({ onAuthSuccess }) => {
           </div>
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 font-sans">
-              OKSTUDIO<span className="text-indigo-600">VOICE</span>
+              Suara<span className="text-indigo-600">Global</span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Masuk untuk mengakses Terjemahan Otomatis, Studio Suara & Alat Transkrip

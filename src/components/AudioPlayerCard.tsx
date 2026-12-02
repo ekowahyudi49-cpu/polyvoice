@@ -152,7 +152,7 @@ export const AudioPlayerCard: React.FC<AudioPlayerCardProps> = ({
     if (!currentVoiceItem) return;
     try {
       const blob = createWavBlobFromBase64(currentVoiceItem.wavBase64);
-      const filename = `okstudiovoice_${currentVoiceItem.voicePreset.id}_${Date.now()}.wav`;
+      const filename = `suaraglobal_${currentVoiceItem.voicePreset.id}_${Date.now()}.wav`;
       downloadBlob(blob, filename);
     } catch (err) {
       console.error('Download WAV error:', err);
@@ -167,7 +167,7 @@ export const AudioPlayerCard: React.FC<AudioPlayerCardProps> = ({
         currentVoiceItem.wavBase64,
         currentVoiceItem.mp3Base64
       );
-      const filename = `okstudiovoice_${currentVoiceItem.voicePreset.id}_${Date.now()}.mp3`;
+      const filename = `suaraglobal_${currentVoiceItem.voicePreset.id}_${Date.now()}.mp3`;
       downloadBlob(mp3Blob, filename);
     } catch (err) {
       console.error('Download MP3 error:', err);
